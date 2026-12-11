@@ -1,108 +1,120 @@
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
 body {
-  background: #f1f5fb;
-  color: #172b4d;
-  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172033;
 }
 
 header {
   background: #102b50;
   color: white;
   text-align: center;
-  padding: 30px 15px;
+  padding: 28px 15px;
 }
 
 header h1 {
+  margin: 0;
   font-size: 30px;
-  margin-bottom: 8px;
 }
 
 header p {
-  color: #c9d8ed;
-  font-size: 14px;
+  margin-bottom: 0;
+  color: #d5e4f5;
 }
 
 main {
-  width: 92%;
-  max-width: 480px;
-  margin: 35px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 16px;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 20px;
 }
 
-section h2 {
-  margin-bottom: 12px;
+section {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+h2 {
   color: #102b50;
 }
 
-section p {
-  margin-bottom: 20px;
-  color: #64748b;
-  line-height: 1.6;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 14px;
-  border: none;
-  border-radius: 9px;
-  background: #1769d2;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:active {
-  background: #0d4fa7;
-}
-
-label {
-  display: block;
-  margin: 15px 0 7px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-input, select {
+input:not([type="checkbox"]),
+select {
   width: 100%;
   padding: 13px;
-  border: 1px solid #ccd5e2;
-  border-radius: 8px;
-  outline: none;
+  margin: 9px 0;
+  border: 1px solid #ccd5df;
+  border-radius: 7px;
   font-size: 15px;
-  background: white;
-}
-
-input:focus, select:focus {
-  border-color: #1769d2;
 }
 
 .consent {
   display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  line-height: 1.5;
-  font-weight: normal;
+  gap: 8px;
+  margin: 15px 0;
+  font-size: 13px;
 }
 
-.consent input {
-  width: auto;
-  margin-top: 4px;
+button {
+  background: #1765c1;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  margin: 7px 4px 7px 0;
+  cursor: pointer;
 }
 
-#message {
-  margin-top: 15px;
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #64748b;
+}
+
+.reject-button {
+  background: #b42318;
+}
+
+.message {
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard,
+.admin-summary {
+  background: #f1f5f9;
+  border-radius: 9px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.student-card {
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.student-card h3 {
+  color: #102b50;
+}
+
+footer {
   text-align: center;
-  color: #1769d2;
+  padding: 20px;
+  color: #64748b;
+}
+
+[hidden] {
+  display: none !important;
 }
