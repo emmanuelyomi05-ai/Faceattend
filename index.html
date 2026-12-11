@@ -1,12 +1,13 @@
 
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FaceAttend</title>
+  <title>FaceAttend - Student Attendance</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <header>
@@ -15,31 +16,35 @@
   </header>
 
   <main>
+
+    <!-- Welcome Page -->
     <section id="welcome">
       <h2>Welcome to FaceAttend</h2>
-      <p>Secure student attendance verification.</p>
+      <p>Register or log in to manage your attendance.</p>
 
-      <button onclick="showPage('register')">
+      <button type="button" onclick="showPage('register')">
         Register as a Student
       </button>
 
-      <button onclick="showPage('login')">
+      <button type="button" onclick="showPage('login')">
         Student Login
       </button>
     </section>
 
+    <!-- Registration Page -->
     <section id="register" hidden>
       <h2>Student Registration</h2>
 
       <form id="registerForm">
+
         <label>Full Name</label>
-        <input id="fullname" required>
+        <input id="fullname" type="text" required>
 
         <label>Matric Number</label>
-        <input id="matric" required>
+        <input id="matric" type="text" required>
 
         <label>Department</label>
-        <input id="department" required>
+        <input id="department" type="text" required>
 
         <label>Level</label>
         <select id="level" required>
@@ -55,28 +60,48 @@
         <input id="email" type="email" required>
 
         <label>Create Password</label>
-        <input id="password" type="password" minlength="8" required>
+        <input id="password" type="password"
+          minlength="8" required>
 
-        <label class="consent">
-          <input type="checkbox" id="consent" required>
-          I consent to the secure processing of my identity
-          information for attendance verification.
+        <label>
+          <input id="consent" type="checkbox" required>
+          I agree to the student registration and data privacy terms.
         </label>
 
-        <button type="submit">Continue Registration</button>
+        <button type="submit">
+          Continue Registration
+        </button>
+
       </form>
+
+      <p id="message"></p>
+
+      <button type="button" onclick="showPage('welcome')">
+        Back
+      </button>
     </section>
 
+    <!-- Login Page -->
     <section id="login" hidden>
       <h2>Student Login</h2>
-      <p>Login will be connected to Supabase.</p>
-      <button onclick="showPage('welcome')">Back</button>
+      <p>Student login will be connected after registration is working.</p>
+
+      <button type="button" onclick="showPage('welcome')">
+        Back
+      </button>
     </section>
 
-    <p id="message" role="status"></p>
   </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
+  <footer>
+    <p>FaceAttend &copy; 2026</p>
+  </footer>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- FaceAttend JavaScript -->
+  <script src="script.js"></script>
+
 </body>
 </html>
