@@ -4,108 +4,411 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FaceAttend | Student Portal</title>
+
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="FaceAttend - Smart Student Attendance System">
+
+  <title>FaceAttend | Smart Attendance System</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase connection library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
-<header>
-  <h1>FaceAttend</h1>
-  <p>Smart Student Attendance System</p>
-</header>
-
-<main>
-
-  <section id="welcome">
-    <h2>Welcome to FaceAttend</h2>
-    <p>Your smart student attendance platform.</p>
-    <button onclick="showPage('register')">Student Registration</button>
-    <button onclick="showPage('login')">Login to Portal</button>
-  </section>
-
-  <section id="register" hidden>
-    <h2>Student Registration</h2>
-
-    <form id="registerForm">
-      <input id="fullname" placeholder="Full Name" required>
-      <input id="matric" placeholder="Matric Number" required>
-      <input id="department" placeholder="Department" required>
-
-      <select id="level" required>
-        <option value="">Select Level</option>
-        <option>100 Level</option>
-        <option>200 Level</option>
-        <option>300 Level</option>
-        <option>400 Level</option>
-        <option>500 Level</option>
-      </select>
-
-      <input id="email" type="email" placeholder="Email Address" required>
-      <input id="password" type="password" placeholder="Create Password" minlength="8" required>
-
-      <label class="consent">
-        <input id="consent" type="checkbox" required>
-        I agree to the registration and data privacy terms.
-      </label>
-
-      <button type="submit">Register</button>
-    </form>
-
-    <p id="message" class="message"></p>
-    <button class="secondary" onclick="showPage('welcome')">Back</button>
-  </section>
-
-  <section id="login" hidden>
-    <h2>Portal Login</h2>
-
-    <form id="loginForm">
-      <input id="loginEmail" type="email" placeholder="Email Address" required>
-      <input id="loginPassword" type="password" placeholder="Password" required>
-      <button type="submit">Login</button>
-    </form>
-
-    <p id="loginMessage" class="message"></p>
-    <button class="secondary" onclick="showPage('welcome')">Back</button>
-  </section>
-
-  <section id="studentPortal" hidden>
-    <h2>Student Dashboard</h2>
-    <div class="dashboard">
-      <p><strong>Full Name:</strong> <span id="studentName"></span></p>
-      <p><strong>Matric Number:</strong> <span id="studentMatric"></span></p>
-      <p><strong>Department:</strong> <span id="studentDepartment"></span></p>
-      <p><strong>Level:</strong> <span id="studentLevel"></span></p>
-      <p><strong>Approval Status:</strong> <span id="studentStatus"></span></p>
-    </div>
-    <p id="studentMessage" class="message"></p>
-    <button onclick="logout()">Logout</button>
-  </section>
-
-  <section id="adminPortal" hidden>
-    <h2>Administrator Dashboard</h2>
-    <p>Manage student registrations and approvals.</p>
-
-    <div class="admin-summary">
-      <p>Total students: <strong id="totalStudents">0</strong></p>
-      <p>Pending: <strong id="pendingStudents">0</strong></p>
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1>FaceAttend</h1>
+      <p>Smart Student Attendance System</p>
     </div>
 
-    <button onclick="loadStudents()">Refresh Students</button>
+    <button id="logoutBtn" type="button" hidden>
+      Logout
+    </button>
+  </header>
 
-    <p id="adminMessage" class="message"></p>
-    <div id="studentList"></div>
+  <main>
 
-    <button onclick="logout()">Logout</button>
-  </section>
+    <!-- WELCOME PAGE -->
+    <section id="welcome">
+      <h2>Welcome to FaceAttend</h2>
 
-</main>
+      <p>
+        A smarter way to manage student attendance,
+        course records and attendance reports.
+      </p>
 
-<footer>
-  <p>FaceAttend &copy; 2026</p>
-</footer>
+      <button type="button" onclick="showPage('register')">
+        Student Registration
+      </button>
 
+      <button type="button" onclick="showPage('login')">
+        Login to Portal
+      </button>
+    </section>
+
+
+    <!-- STUDENT REGISTRATION -->
+    <section id="register" hidden>
+
+      <h2>Student Registration</h2>
+
+      <p>
+        Enter your correct academic and personal information.
+      </p>
+
+      <form id="registerForm">
+
+        <input
+          type="text"
+          id="fullname"
+          placeholder="Full Name"
+          autocomplete="name"
+          required
+        >
+
+        <input
+          type="text"
+          id="matric"
+          placeholder="Matric Number"
+          required
+        >
+
+        <input
+          type="text"
+          id="department"
+          placeholder="Department"
+          required
+        >
+
+        <select id="level" required>
+          <option value="">Select Level</option>
+          <option value="100 Level">100 Level</option>
+          <option value="200 Level">200 Level</option>
+          <option value="300 Level">300 Level</option>
+          <option value="400 Level">400 Level</option>
+          <option value="500 Level">500 Level</option>
+        </select>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Email Address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Create Password (minimum 8 characters)"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <label>
+          <input
+            type="checkbox"
+            id="consent"
+            required
+          >
+          I agree to the registration terms and understand
+          that my information will be used for attendance administration.
+        </label>
+
+        <button type="submit">
+          Create Student Account
+        </button>
+
+      </form>
+
+      <p id="registerMessage" aria-live="polite"></p>
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="showPage('welcome')"
+      >
+        Back
+      </button>
+
+    </section>
+
+
+    <!-- LOGIN PAGE -->
+    <section id="login" hidden>
+
+      <h2>Portal Login</h2>
+
+      <p>Sign in with your registered email and password.</p>
+
+      <form id="loginForm">
+
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Email Address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit">
+          Login
+        </button>
+
+      </form>
+
+      <p id="loginMessage" aria-live="polite"></p>
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="showPage('welcome')"
+      >
+        Back
+      </button>
+
+    </section>
+
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="studentPortal" hidden>
+
+      <h2>Student Dashboard</h2>
+
+      <div class="dashboard">
+
+        <p>
+          Full Name:
+          <strong id="studentName"></strong>
+        </p>
+
+        <p>
+          Matric Number:
+          <strong id="studentMatric"></strong>
+        </p>
+
+        <p>
+          Department:
+          <strong id="studentDepartment"></strong>
+        </p>
+
+        <p>
+          Level:
+          <strong id="studentLevel"></strong>
+        </p>
+
+        <p>
+          Approval Status:
+          <strong id="studentStatus"></strong>
+        </p>
+
+      </div>
+
+
+      <!-- ATTENDANCE -->
+      <h3>Available Attendance Sessions</h3>
+
+      <p>
+        Open sessions for your registered courses will appear below.
+      </p>
+
+      <div id="attendanceSessions">
+        Loading attendance sessions...
+      </div>
+
+
+      <!-- CAMERA PREVIEW -->
+      <h3>Face Verification</h3>
+
+      <p>
+        Camera preview is provided here. Actual biometric
+        identity verification is not yet connected.
+      </p>
+
+      <video
+        id="camera"
+        autoplay
+        playsinline
+        muted
+        hidden
+      ></video>
+
+      <button id="faceButton" type="button">
+        Start Camera Preview
+      </button>
+
+      <p id="faceMessage" aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminPortal" hidden>
+
+      <h2>Administrator Dashboard</h2>
+
+      <!-- STUDENT STATISTICS -->
+      <div class="dashboard">
+
+        <p>
+          Total Students:
+          <strong id="totalStudents">0</strong>
+        </p>
+
+        <p>
+          Pending Applications:
+          <strong id="pendingStudents">0</strong>
+        </p>
+
+      </div>
+
+
+      <!-- STUDENT APPLICATIONS -->
+      <h3>Student Applications</h3>
+
+      <button
+        type="button"
+        onclick="loadStudents()"
+      >
+        Refresh Students
+      </button>
+
+      <div id="studentList">
+        Student applications will appear here.
+      </div>
+
+
+      <hr>
+
+
+      <!-- COURSE MANAGEMENT -->
+      <h3>Course Management</h3>
+
+      <form id="courseForm">
+
+        <input
+          type="text"
+          id="courseCode"
+          placeholder="Course Code e.g. MTH 101"
+          required
+        >
+
+        <input
+          type="text"
+          id="courseTitle"
+          placeholder="Course Title"
+          required
+        >
+
+        <button type="submit">
+          Add Course
+        </button>
+
+      </form>
+
+
+      <hr>
+
+
+      <!-- OPEN ATTENDANCE -->
+      <h3>Open Attendance Session</h3>
+
+      <p>
+        Select a course and the lecture location.
+      </p>
+
+      <form id="sessionForm">
+
+        <select id="sessionCourse" required>
+          <option value="">Select Course</option>
+        </select>
+
+        <select id="sessionLocation" required>
+          <option value="">Select Location</option>
+        </select>
+
+        <button type="submit">
+          Open Attendance Session
+        </button>
+
+      </form>
+
+
+      <hr>
+
+
+      <!-- REPORT RECIPIENTS -->
+      <h3>Attendance Report Recipients</h3>
+
+      <p>
+        Add the email addresses of the people who should receive
+        attendance reports when secure email delivery is configured.
+      </p>
+
+      <form id="recipientForm">
+
+        <select id="recipientRole" required>
+
+          <option value="Lecturer">Lecturer</option>
+
+          <option value="Class Governor">
+            Class Governor
+          </option>
+
+          <option value="Deputy Governor">
+            Deputy Governor
+          </option>
+
+          <option value="Attendance Officer">
+            Attendance Officer
+          </option>
+
+        </select>
+
+        <input
+          type="email"
+          id="recipientEmail"
+          placeholder="Recipient Email Address"
+          required
+        >
+
+        <button type="submit">
+          Add Report Recipient
+        </button>
+
+      </form>
+
+      <div id="recipientList">
+        Report recipients will appear here.
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <p>FaceAttend © 2026</p>
+    <p>Smart Student Attendance System</p>
+  </footer>
+
+
+  <!-- APPLICATION SCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
-
 </body>
 </html>
