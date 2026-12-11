@@ -1,107 +1,111 @@
 
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FaceAttend - Student Attendance</title>
+  <title>FaceAttend | Student Portal</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <header>
-    <h1>FaceAttend</h1>
-    <p>Smart Student Attendance System</p>
-  </header>
+<header>
+  <h1>FaceAttend</h1>
+  <p>Smart Student Attendance System</p>
+</header>
 
-  <main>
+<main>
 
-    <!-- Welcome Page -->
-    <section id="welcome">
-      <h2>Welcome to FaceAttend</h2>
-      <p>Register or log in to manage your attendance.</p>
+  <section id="welcome">
+    <h2>Welcome to FaceAttend</h2>
+    <p>Your smart student attendance platform.</p>
+    <button onclick="showPage('register')">Student Registration</button>
+    <button onclick="showPage('login')">Login to Portal</button>
+  </section>
 
-      <button type="button" onclick="showPage('register')">
-        Register as a Student
-      </button>
+  <section id="register" hidden>
+    <h2>Student Registration</h2>
 
-      <button type="button" onclick="showPage('login')">
-        Student Login
-      </button>
-    </section>
+    <form id="registerForm">
+      <input id="fullname" placeholder="Full Name" required>
+      <input id="matric" placeholder="Matric Number" required>
+      <input id="department" placeholder="Department" required>
 
-    <!-- Registration Page -->
-    <section id="register" hidden>
-      <h2>Student Registration</h2>
+      <select id="level" required>
+        <option value="">Select Level</option>
+        <option>100 Level</option>
+        <option>200 Level</option>
+        <option>300 Level</option>
+        <option>400 Level</option>
+        <option>500 Level</option>
+      </select>
 
-      <form id="registerForm">
+      <input id="email" type="email" placeholder="Email Address" required>
+      <input id="password" type="password" placeholder="Create Password" minlength="8" required>
 
-        <label>Full Name</label>
-        <input id="fullname" type="text" required>
+      <label class="consent">
+        <input id="consent" type="checkbox" required>
+        I agree to the registration and data privacy terms.
+      </label>
 
-        <label>Matric Number</label>
-        <input id="matric" type="text" required>
+      <button type="submit">Register</button>
+    </form>
 
-        <label>Department</label>
-        <input id="department" type="text" required>
+    <p id="message" class="message"></p>
+    <button class="secondary" onclick="showPage('welcome')">Back</button>
+  </section>
 
-        <label>Level</label>
-        <select id="level" required>
-          <option value="">Select Level</option>
-          <option>100 Level</option>
-          <option>200 Level</option>
-          <option>300 Level</option>
-          <option>400 Level</option>
-          <option>500 Level</option>
-        </select>
+  <section id="login" hidden>
+    <h2>Portal Login</h2>
 
-        <label>Email</label>
-        <input id="email" type="email" required>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email Address" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
 
-        <label>Create Password</label>
-        <input id="password" type="password"
-          minlength="8" required>
+    <p id="loginMessage" class="message"></p>
+    <button class="secondary" onclick="showPage('welcome')">Back</button>
+  </section>
 
-        <label>
-          <input id="consent" type="checkbox" required>
-          I agree to the student registration and data privacy terms.
-        </label>
+  <section id="studentPortal" hidden>
+    <h2>Student Dashboard</h2>
+    <div class="dashboard">
+      <p><strong>Full Name:</strong> <span id="studentName"></span></p>
+      <p><strong>Matric Number:</strong> <span id="studentMatric"></span></p>
+      <p><strong>Department:</strong> <span id="studentDepartment"></span></p>
+      <p><strong>Level:</strong> <span id="studentLevel"></span></p>
+      <p><strong>Approval Status:</strong> <span id="studentStatus"></span></p>
+    </div>
+    <p id="studentMessage" class="message"></p>
+    <button onclick="logout()">Logout</button>
+  </section>
 
-        <button type="submit">
-          Continue Registration
-        </button>
+  <section id="adminPortal" hidden>
+    <h2>Administrator Dashboard</h2>
+    <p>Manage student registrations and approvals.</p>
 
-      </form>
+    <div class="admin-summary">
+      <p>Total students: <strong id="totalStudents">0</strong></p>
+      <p>Pending: <strong id="pendingStudents">0</strong></p>
+    </div>
 
-      <p id="message"></p>
+    <button onclick="loadStudents()">Refresh Students</button>
 
-      <button type="button" onclick="showPage('welcome')">
-        Back
-      </button>
-    </section>
+    <p id="adminMessage" class="message"></p>
+    <div id="studentList"></div>
 
-    <!-- Login Page -->
-    <section id="login" hidden>
-      <h2>Student Login</h2>
-      <p>Student login will be connected after registration is working.</p>
+    <button onclick="logout()">Logout</button>
+  </section>
 
-      <button type="button" onclick="showPage('welcome')">
-        Back
-      </button>
-    </section>
+</main>
 
-  </main>
+<footer>
+  <p>FaceAttend &copy; 2026</p>
+</footer>
 
-  <footer>
-    <p>FaceAttend &copy; 2026</p>
-  </footer>
-
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- FaceAttend JavaScript -->
-  <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
