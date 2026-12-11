@@ -1,0 +1,108 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f1f5fb;
+  color: #172b4d;
+  min-height: 100vh;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #c9d8ed;
+  font-size: 14px;
+}
+
+main {
+  width: 92%;
+  max-width: 480px;
+  margin: 35px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+section h2 {
+  margin-bottom: 12px;
+  color: #102b50;
+}
+
+section p {
+  margin-bottom: 20px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #1769d2;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  background: #0d4fa7;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd5e2;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  background: white;
+}
+
+input:focus, select:focus {
+  border-color: #1769d2;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.5;
+  font-weight: normal;
+}
+
+.consent input {
+  width: auto;
+  margin-top: 4px;
+}
+
+#message {
+  margin-top: 15px;
+  text-align: center;
+  color: #1769d2;
+}

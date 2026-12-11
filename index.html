@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceAttend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>FaceAttend</h1>
+    <p>Smart Student Attendance System</p>
+  </header>
+
+  <main>
+    <section id="welcome">
+      <h2>Welcome to FaceAttend</h2>
+      <p>Secure student attendance verification.</p>
+
+      <button onclick="showPage('register')">
+        Register as a Student
+      </button>
+
+      <button onclick="showPage('login')">
+        Student Login
+      </button>
+    </section>
+
+    <section id="register" hidden>
+      <h2>Student Registration</h2>
+
+      <form id="registerForm">
+        <label>Full Name</label>
+        <input id="fullname" required>
+
+        <label>Matric Number</label>
+        <input id="matric" required>
+
+        <label>Department</label>
+        <input id="department" required>
+
+        <label>Level</label>
+        <select id="level" required>
+          <option value="">Select Level</option>
+          <option>100 Level</option>
+          <option>200 Level</option>
+          <option>300 Level</option>
+          <option>400 Level</option>
+          <option>500 Level</option>
+        </select>
+
+        <label>Email</label>
+        <input id="email" type="email" required>
+
+        <label>Create Password</label>
+        <input id="password" type="password" minlength="8" required>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" required>
+          I consent to the secure processing of my identity
+          information for attendance verification.
+        </label>
+
+        <button type="submit">Continue Registration</button>
+      </form>
+    </section>
+
+    <section id="login" hidden>
+      <h2>Student Login</h2>
+      <p>Login will be connected to Supabase.</p>
+      <button onclick="showPage('welcome')">Back</button>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
