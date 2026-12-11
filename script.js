@@ -13,14 +13,21 @@ function showPage(page) {
     section.hidden = true;
   });
 
-  document.getElementById(page).hidden = false;
-  document.getElementById("message").textContent = "";
+  const selected = document.getElementById(page);
+
+  if (selected) {
+    selected.hidden = false;
+  }
+
+  const message = document.getElementById("message");
+  if (message) message.textContent = "";
 }
 
 document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const message = document.getElementById("message");
+  const button = this.querySelector('button[type="submit"]');
 
   const fullName = document.getElementById("fullname").value.trim();
   const matric = document.getElementById("matric").value.trim();
@@ -35,40 +42,42 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     return;
   }
 
-  message.textContent = "Creating your account...";
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = error.message;
+  if (!fullName || !matric || !department || !level || !email || !password) {
+    message.textContent = "Please fill in all fields.";
     return;
   }
 
-  if (!data.user) {
-    message.textContent = "Account creation could not be confirmed.";
-    return;
-  }
+  button.disabled = true;
+  message.textContent = "Creating your student account...";
 
-  const { error: profileError } = await db
-    .from("students")
-    .insert({
-      id: data.user.id,
-      full_name: fullName,
-      matric_number: matric,
-      department,
-      level
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          matric_number: matric,
+          department: department,
+          level: level
+        }
+      }
     });
 
-  if (profileError) {
-    message.textContent =
-      "Account created, but profile setup needs attention: " +
-      profileError.message;
-    return;
-  }
+    if (error) throw error;
 
-  message.textContent =
-    "Registration submitted! Check your email if confirmation is required. Your account is awaiting admin approval.";
+    if (!data.user) {
+      throw new Error("Account creation could not be confirmed.");
+    }
+
+    message.textContent =
+      "Registration submitted successfully! Check your email if confirmation is required. Your account is awaiting admin approval.";
+
+    this.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
 });
