@@ -923,6 +923,453 @@ async function checkGPS(sessionId) {
   try {
     const { data: session, error } =
       await supabaseClient
+        .from("attend=======================
+
+async function changeStudentStatus(id, status) {
+  if (!currentAdmin) return;
+
+  const action =
+    status === "approved" ? "approve" : "reject";
+
+  if (!confirm(`Are you sure you want to ${action} this student?`)) {
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient.rpc(
+      "admin_update_student_status",
+      {
+        student_id: id,
+        new_status: status
+      }
+    );
+
+    if (error) throw error;
+
+    await loadStudents();
+
+    playSound("success");
+
+    alert(`Student ${action}d successfully.`);
+
+  } catch (error) {
+    reportError(error);
+  }
+}
+
+// ==========================================
+// DELETE STUDENT
+// ==========================================
+
+async function deleteStudent(id) {
+  if (!currentAdmin) return;
+
+  if (!confirm(
+    "Delete this student profile? This cannot be undone."
+  )) return;
+
+  try {
+    // Deletes the student profile only.
+    // Auth account deletion requires a secure
+    // server-side administrator function.
+
+    const { error } = await supabaseClient
+      .from("students")
+      .delete()
+      .eq("id", id);
+
+    if (error) throw error;
+
+    await loadStudents();
+
+    showSuccess("Student profile deleted.");
+
+  } catch (error) {
+    reportError(error);
+  }
+}
+
+// ==========================================
+// REFRESH DASHBOARDS
+// ==========================================
+
+async function refreshAdminDashboard() {
+  if (!currentAdmin) return;
+
+  await Promise.all([
+    loadStudents(),
+    loadCourses(),
+    loadLocations(),
+    loadRecipients()
+  ]);
+}
+
+// ==========================================
+// ADMIN - COURSE MANAGEMENT
+// ==========================================
+
+async function loadCourses() {
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .select("id,course_code,course_title")
+    .order("course_code");
+
+  if (error) return reportError(error);
+
+  $("sessionCourse").innerHTML =
+    '<option value="">Select Course</option>' +
+    data.map(course => `
+      <option value="${course.id}">
+        ${safe(course.course_code)} -
+        ${safe(course.course_title)}
+      </option>
+    `).join("");
+}
+
+// ADD COURSE
+if ($("courseForm")) {
+  $("courseForm").addEventListener(
+    "submit",
+    async event => {
+      event.preventDefault();
+
+      if (!currentAdmin) return;
+
+      try {
+        const { error } = await supabaseClient
+          .from("courses")
+          .insert({
+            course_code: getValue("courseCode"),
+            course_title: getValue("courseTitle")
+          });
+
+        if (error) throw error;
+
+        $("courseForm").reset();
+
+        await loadCourses();
+
+        showSuccess("Course added successfully.");
+
+      } catch (error) {
+        reportError(error);
+      }
+    }
+  );
+}
+
+// ==========================================
+// ADMIN - LOCATION MANAGEMENT
+// ==========================================
+
+async function loadLocations() {
+  const { data, error } = await supabaseClient
+    .from("attendance_locations")
+    .select(
+      "id,name,latitude,longitude,radius_metres"
+    )
+    .order("name");
+
+  if (error) return reportError(error);
+
+  $("sessionLocation").innerHTML =
+    '<option value="">Select Location</option>' +
+    data.map(location => `
+      <option value="${location.id}">
+        ${safe(location.name)}
+        (${location.radius_metres}m)
+      </option>
+    `).join("");
+
+  const locationList = $("locationList");
+
+  if (locationList) {
+    locationList.innerHTML = data.map(location => `
+      <div class="item-card">
+        <strong>${safe(location.name)}</strong>
+        <p>Latitude: ${location.latitude}</p>
+        <p>Longitude: ${location.longitude}</p>
+        <p>Allowed radius: ${location.radius_metres}m</p>
+        <button class="danger"
+          onclick="deleteLocation('${location.id}')">
+          Delete Location
+        </button>
+      </div>
+    `).join("") || "No locations added.";
+  }
+}
+
+// ADD NEW LOCATION
+if ($("locationForm")) {
+  $("locationForm").addEventListener(
+    "submit",
+    async event => {
+      event.preventDefault();
+
+      if (!currentAdmin) return;
+
+      try {
+        const name = getValue("locationName");
+        const latitude = Number(getValue("latitude"));
+        const longitude = Number(getValue("longitude"));
+        const radius = Number(getValue("radius"));
+
+        if (
+          !name ||
+          !Number.isFinite(latitude) ||
+          !Number.isFinite(longitude) ||
+          !Number.isFinite(radius) ||
+          latitude < -90 ||
+          latitude > 90 ||
+          longitude < -180 ||
+          longitude > 180 ||
+          radius <= 0
+        ) {
+          throw new Error("Enter valid location details.");
+        }
+
+        const { error } = await supabaseClient
+          .from("attendance_locations")
+          .insert({
+            name,
+            latitude,
+            longitude,
+            radius_metres: radius
+          });
+
+        if (error) throw error;
+
+        $("locationForm").reset();
+
+        await loadLocations();
+
+        showSuccess("New location added successfully.");
+
+      } catch (error) {
+        reportError(error);
+      }
+    }
+  );
+}
+
+// DELETE LOCATION
+async function deleteLocation(id) {
+  if (!currentAdmin) return;
+
+  if (!confirm("Delete this location?")) return;
+
+  const { error } = await supabaseClient
+    .from("attendance_locations")
+    .delete()
+    .eq("id", id);
+
+  if (error) return reportError(error);
+
+  await loadLocations();
+
+  showSuccess("Location deleted.");
+}
+
+// ==========================================
+// OPEN ATTENDANCE SESSION
+// ==========================================
+
+if ($("sessionForm")) {
+  $("sessionForm").addEventListener(
+    "submit",
+    async event => {
+      event.preventDefault();
+
+      if (!currentAdmin) return;
+
+      try {
+        const courseId = getValue("sessionCourse");
+        const locationId = getValue("sessionLocation");
+
+        // DEFAULT SESSION DURATION: 30 MINUTES
+        const durationMinutes = 30;
+
+        if (!courseId || !locationId) {
+          throw new Error(
+            "Select a course and location."
+          );
+        }
+
+        const expiry = new Date(
+          Date.now() + durationMinutes * 60000
+        ).toISOString();
+
+        const { error } = await supabaseClient
+          .from("attendance_sessions")
+          .insert({
+            course_id: courseId,
+            location_id: locationId,
+            created_by: currentUser.id,
+            is_open: true,
+            expires_at: expiry
+          });
+
+        if (error) throw error;
+
+        $("sessionForm").reset();
+
+        showSuccess(
+          "Attendance session opened for 30 minutes."
+        );
+
+      } catch (error) {
+        reportError(error);
+      }
+    }
+  );
+}
+
+// ==========================================
+// DISTANCE CALCULATION
+// ==========================================
+
+function calculateDistance(
+  lat1, lon1, lat2, lon2
+) {
+  const earthRadius = 6371000;
+
+  const radians = number =>
+    number * Math.PI / 180;
+
+  const differenceLat =
+    radians(lat2 - lat1);
+
+  const differenceLon =
+    radians(lon2 - lon1);
+
+  const a =
+    Math.sin(differenceLat / 2) ** 2 +
+    Math.cos(radians(lat1)) *
+    Math.cos(radians(lat2)) *
+    Math.sin(differenceLon / 2) ** 2;
+
+  return earthRadius * 2 *
+    Math.atan2(
+      Math.sqrt(a),
+      Math.sqrt(1 - a)
+    );
+}
+
+// ==========================================
+// STUDENT - LOAD ATTENDANCE SESSIONS
+// ==========================================
+
+async function loadSessions() {
+  const { data, error } = await supabaseClient
+    .from("attendance_sessions")
+    .select(`
+      id,
+      location_id,
+      expires_at,
+      is_open,
+      courses(course_code,course_title),
+      attendance_locations(name)
+    `)
+    .eq("is_open", true)
+    .gt("expires_at", new Date().toISOString());
+
+  if (error) return reportError(error);
+
+  $("attendanceSessions").innerHTML =
+    data.map(session => `
+      <div class="item-card">
+        <h3>
+          ${safe(session.courses?.course_code)}
+        </h3>
+
+        <p>
+          ${safe(session.courses?.course_title)}
+        </p>
+
+        <p>
+          Location:
+          ${safe(session.attendance_locations?.name)}
+        </p>
+
+        <p>Time remaining:</p>
+
+        <strong class="countdown"
+          data-expiry="${safe(session.expires_at)}">
+          Calculating...
+        </strong>
+
+        <button onclick="checkGPS('${session.id}')">
+          Verify Location
+        </button>
+      </div>
+    `).join("") ||
+    "No open attendance sessions.";
+
+  if (countdownTimer) {
+    clearInterval(countdownTimer);
+  }
+
+  updateCountdowns();
+
+  countdownTimer = setInterval(
+    updateCountdowns,
+    1000
+  );
+}
+
+// ==========================================
+// ATTENDANCE COUNTDOWN
+// ==========================================
+
+function updateCountdowns() {
+  document.querySelectorAll(".countdown").forEach(
+    element => {
+      const expiry =
+        new Date(element.dataset.expiry).getTime();
+
+      const remaining = expiry - Date.now();
+
+      if (remaining <= 0) {
+        element.textContent = "EXPIRED";
+        element.style.color = "red";
+        return;
+      }
+
+      const minutes =
+        Math.floor(remaining / 60000);
+
+      const seconds =
+        Math.floor((remaining % 60000) / 1000);
+
+      element.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+    }
+  );
+}
+
+// ==========================================
+// GPS VERIFICATION
+// ==========================================
+
+async function checkGPS(sessionId) {
+  if (!currentStudent ||
+      currentStudent.approval_status !== "approved") {
+    return reportError(
+      new Error("Only approved students can verify attendance.")
+    );
+  }
+
+  if (!navigator.geolocation) {
+    return reportError(
+      new Error("GPS is not supported on this device.")
+    );
+  }
+
+  try {
+    const { data: session, error } =
+      await supabaseClient
         .from("attendce_locations")
     .select("name,latitude,longitude,radius_metres")
     .eq("id", locationId)
