@@ -1,273 +1,1689 @@
+
+/* ==================================================
+   MECHATRONICS ONLINE ATTENDANCE SYSTEM
+   STYLE.CSS — PART 1 OF 3
+   MAIN DESIGN AND WELCOME PAGE
+================================================== */
+
 :root {
---navy: #102b50;
---blue: #1769aa;
---light: #f3f6fb;
---white: #ffffff;
---text: #243247;
---muted: #718096;
---border: #dce4ef;
---green: #16834a;
---red: #c0392b;
---shadow: 0 8px 28px rgba(16, 43, 80, .08);
+  --navy: #061a35;
+  --navy-light: #0b2b50;
+  --navy-deep: #031226;
+  --cyan: #24e5f2;
+  --cyan-dark: #00b9d4;
+  --blue: #0879bb;
+  --white: #ffffff;
+  --ice: #eaf8ff;
+  --light: #f4faff;
+  --text: #102d4d;
+  --muted: #71849a;
+  --border: #dce9f3;
+  --green: #159b69;
+  --red: #d94352;
+  --shadow: 0 12px 35px rgba(5, 34, 66, .09);
 }
 
-- {
+* {
   box-sizing: border-box;
-  }
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-margin: 0;
-background: var(--light);
-color: var(--text);
-font-family: Arial, Helvetica, sans-serif;
-line-height: 1.6;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: #f0f8ff;
+  line-height: 1.6;
 }
 
-header {
-background: var(--navy);
-color: white;
-padding: 22px 5%;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 15px;
-}
-
-header h1 {
-margin: 0;
-font-size: 27px;
-letter-spacing: .4px;
-}
-
-header p {
-margin: 3px 0 0;
-color: #d6e4f5;
-font-size: 14px;
-}
-
-main {
-width: min(950px, 92%);
-margin: 30px auto;
-min-height: 70vh;
-}
-
-section {
-background: var(--white);
-padding: 25px;
-margin-bottom: 22px;
-border: 1px solid var(--border);
-border-radius: 15px;
-box-shadow: var(--shadow);
-}
-
-section[hidden],
-button[hidden],
-video[hidden] {
-display: none !important;
-}
-
-h2 {
-color: var(--navy);
-margin-top: 0;
-font-size: 23px;
-}
-
-h3 {
-color: var(--navy);
-margin-top: 28px;
-}
-
-p {
-overflow-wrap: anywhere;
-}
-
-form {
-display: grid;
-gap: 13px;
-margin: 15px 0;
-}
-
+button,
 input,
-select {
-width: 100%;
-min-height: 48px;
-padding: 12px 14px;
-border: 1px solid var(--border);
-border-radius: 9px;
-background: white;
-color: var(--text);
-font-size: 15px;
-outline: none;
-}
-
-input:focus,
-select:focus {
-border-color: var(--blue);
-box-shadow: 0 0 0 3px rgba(23, 105, 170, .12);
-}
-
-input[type="checkbox"] {
-width: 18px;
-min-height: auto;
-margin-right: 8px;
-vertical-align: middle;
-}
-
-label {
-font-size: 14px;
+select,
+textarea {
+  font: inherit;
 }
 
 button {
-border: 0;
-border-radius: 9px;
-background: var(--blue);
-color: white;
-padding: 12px 17px;
-min-height: 45px;
-font-size: 15px;
-font-weight: 600;
-cursor: pointer;
-margin: 3px 4px 3px 0;
-}
-
-button:hover {
-filter: brightness(.94);
+  cursor: pointer;
+  transition: .25s ease;
 }
 
 button:disabled {
-opacity: .6;
-cursor: not-allowed;
+  opacity: .6;
+  cursor: not-allowed;
 }
 
-button.secondary {
-background: #e8eef6;
-color: var(--navy);
+[hidden] {
+  display: none !important;
 }
 
-button.danger {
-background: var(--red);
+/* ================================
+   HEADER
+================================ */
+
+.site-header {
+  min-height: 100px;
+  padding: 13px 3.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: white;
+  background: var(--navy-deep);
+  border-bottom: 1px solid rgba(36,229,242,.45);
+  position: relative;
+  z-index: 20;
 }
 
-button.success {
-background: var(--green);
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
 }
+
+.brand-mark {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--cyan);
+  font-size: 30px;
+  font-weight: 900;
+  border: 4px solid var(--cyan);
+  clip-path: polygon(50% 0, 94% 24%, 94% 76%, 50% 100%, 6% 76%, 6% 24%);
+  filter: drop-shadow(0 0 9px rgba(36,229,242,.45));
+}
+
+.brand-mark span {
+  font-size: 15px;
+  position: absolute;
+  right: 9px;
+  top: 7px;
+}
+
+.brand-lockup .eyebrow {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.brand-lockup h1 {
+  color: white;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.brand-subtitle {
+  color: #a8c6df;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+button,
+.btn {
+  min-height: 43px;
+  padding: 11px 20px;
+  border: 1px solid var(--cyan);
+  border-radius: 9px;
+  color: var(--navy);
+  background: var(--cyan);
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 4px 12px rgba(0, 190, 220, .12);
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(0, 190, 220, .2);
+}
+
+.btn-primary {
+  color: var(--navy);
+  background: linear-gradient(120deg, #37f0f4, #13c6e4);
+}
+
+.btn-outline {
+  color: white;
+  background: transparent;
+  border: 1px solid var(--cyan);
+}
+
+.btn-outline:hover {
+  color: var(--navy);
+  background: var(--cyan);
+}
+
+.btn-ghost {
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid rgba(36,229,242,.65);
+  box-shadow: none;
+}
+
+.secondary {
+  color: white;
+  background: #62778d;
+  border-color: #62778d;
+}
+
+.success {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.danger,
+.danger-btn {
+  color: white;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* ================================
+   MAIN AREA
+================================ */
+
+.app-main {
+  width: 100%;
+  min-height: 75vh;
+  overflow: hidden;
+}
+
+.app-main > section {
+  width: 100%;
+}
+
+/* ================================
+   HERO / WELCOME PAGE
+================================ */
+
+.hero-section {
+  min-height: 475px;
+  padding: 55px 6.1%;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 25px;
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 77% 45%, rgba(0,148,210,.24), transparent 42%),
+    linear-gradient(115deg, #03152d, #062b50 65%, #041b35);
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(36,229,242,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36,229,242,.12) 1px, transparent 1px);
+  background-size: 43px 43px;
+  mask-image: linear-gradient(to right, transparent, black);
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(36,229,242,.15);
+  box-shadow:
+    0 0 0 35px rgba(36,229,242,.025),
+    0 0 0 75px rgba(36,229,242,.025),
+    inset 0 0 80px rgba(0,174,255,.08);
+  z-index: -1;
+}
+
+.hero-copy {
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.hero-copy h2 {
+  max-width: 750px;
+  color: white;
+  font-size: clamp(36px, 4.5vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  font-weight: 850;
+  margin-bottom: 22px;
+}
+
+.hero-copy h2::first-line {
+  color: white;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 610px;
+  color: #d0e5f7;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 27px;
+}
+
+.hero-actions button {
+  min-height: 55px;
+  padding: 13px 25px;
+  font-size: 15px;
+}
+
+.hero-actions button:first-child {
+  color: var(--navy);
+  background: var(--cyan);
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-top: 28px;
+}
+
+.hero-points span {
+  color: #b8d8ee;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* ================================
+   ENGINEERING VISUAL
+================================ */
+
+.hero-visual {
+  min-height: 370px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+
+.core-chip {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle, #145a80, #082849 65%, #041a32);
+  box-shadow:
+    0 0 25px rgba(36,229,242,.35),
+    inset 0 0 30px rgba(36,229,242,.2);
+  animation: corePulse 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+.core-chip span {
+  color: var(--cyan);
+  font-size: 48px;
+  font-weight: 900;
+}
+
+.core-chip b {
+  font-size: 13px;
+  letter-spacing: 2px;
+  line-height: 1.3;
+}
+
+.core-chip small {
+  color: #8dcde3;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(36,229,242,.55);
+  border-radius: 50%;
+  transform: rotateX(65deg);
+}
+
+.orbit-one {
+  width: 330px;
+  height: 330px;
+  animation: orbitRotate 15s linear infinite;
+}
+
+.orbit-two {
+  width: 410px;
+  height: 410px;
+  border-style: dashed;
+  animation: orbitRotate 25s linear infinite reverse;
+}
+
+.floating-node {
+  position: absolute;
+  z-index: 4;
+  padding: 11px 15px;
+  border: 1px solid rgba(36,229,242,.7);
+  border-radius: 9px;
+  color: var(--cyan);
+  background: rgba(3,25,48,.88);
+  box-shadow: 0 0 20px rgba(0,185,212,.12);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  animation: floatNode 4s ease-in-out infinite;
+}
+
+.node-a {
+  top: 17%;
+  right: 0;
+}
+
+.node-b {
+  bottom: 16%;
+  right: 3%;
+  animation-delay: .7s;
+}
+
+.node-c {
+  left: 0;
+  bottom: 25%;
+  animation-delay: 1.3s;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+
+@keyframes corePulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(36,229,242,.3),
+      inset 0 0 30px rgba(36,229,242,.2);
+  }
+  50% {
+    box-shadow: 0 0 48px rgba(36,229,242,.55),
+      inset 0 0 40px rgba(36,229,242,.3);
+  }
+}
+
+@keyframes orbitRotate {
+  from { transform: rotateX(65deg) rotateZ(0); }
+  to { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes floatNode {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+/* ==================================================
+   MECHATRONICS ONLINE ATTENDANCE SYSTEM
+   STYLE.CSS — PART 2 OF 3
+   FORMS, DASHBOARDS AND ADMINISTRATION
+================================================== */
+
+/* ================================
+   CONTENT PANELS
+================================ */
+
+.content-panel {
+  width: min(1180px, 94%);
+  margin: 35px auto;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.narrow-panel {
+  max-width: 570px;
+}
+
+.content-panel > h2 {
+  color: var(--navy);
+  font-size: 27px;
+  margin-bottom: 23px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--ice);
+}
+
+.content-panel h3 {
+  color: var(--navy);
+  font-size: 18px;
+  margin: 22px 0 13px;
+}
+
+.content-panel h4 {
+  color: var(--navy-light);
+  margin: 18px 0 12px;
+}
+
+/* ================================
+   FORMS
+================================ */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 15px;
+  color: var(--text);
+  background: #f7fbff;
+  border: 1px solid #d4e2ee;
+  border-radius: 9px;
+  outline: none;
+  transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--cyan-dark);
+  box-shadow: 0 0 0 3px rgba(0,185,212,.12);
+  background: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #91a3b4;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--cyan-dark);
+  vertical-align: middle;
+  margin-right: 7px;
+}
+
+label {
+  color: #52677d;
+  font-size: 13px;
+}
+
+form > button[type="submit"] {
+  min-height: 49px;
+  color: var(--navy);
+  background: linear-gradient(110deg, #3aeaf2, #12c6df);
+  font-weight: 800;
+}
+
+.narrow-panel form {
+  gap: 15px;
+}
+
+/* ================================
+   FACE ENROLMENT REGISTRATION
+================================ */
+
+.face-enrollment {
+  padding: 20px;
+  margin: 5px 0;
+  border: 1px solid #c9eaf3;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f1fbff, #e8f7ff);
+}
+
+.face-enrollment h3 {
+  margin-top: 0;
+}
+
+.face-enrollment p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.face-enrollment > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.face-enrollment button {
+  flex: 1 1 120px;
+  font-size: 11px;
+  padding: 10px;
+}
+
+#registerCamera,
+#registerFacePreview,
+#camera,
+#faceCamera {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  margin: 15px 0;
+  border: 3px solid var(--cyan-dark);
+  border-radius: 14px;
+  background: #071a2e;
+}
+
+#registerFaceCanvas {
+  display: none;
+}
+
+#registerFacePreview {
+  max-width: 260px;
+  display: block;
+  margin: 15px auto;
+}
+
+/* ================================
+   MESSAGES
+================================ */
+
+.message,
+#registerMessage,
+#loginMessage,
+#faceMessage,
+#faceEnrollmentMessage,
+#recipientMessage,
+#adminMessage {
+  padding: 10px 13px;
+  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.message.success,
+#registerMessage.success,
+#loginMessage.success {
+  color: #08774c;
+  background: #e7f8ef;
+}
+
+.message.error,
+#registerMessage.error,
+#loginMessage.error {
+  color: #a72c3b;
+  background: #fff0f1;
+}
+
+.message.info {
+  color: #125e91;
+  background: #eaf6ff;
+}
+
+.app-notification {
+  position: fixed;
+  z-index: 2000;
+  top: 20px;
+  right: 20px;
+  max-width: 350px;
+  padding: 15px 20px;
+  color: white;
+  background: var(--green);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  animation: notificationIn .3s ease;
+}
+
+.app-notification.success {
+  background: #12875e;
+}
+
+@keyframes notificationIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   STUDENT DASHBOARD
+================================ */
 
 .dashboard {
-background: #f5f8fc;
-border: 1px solid var(--border);
-padding: 15px;
-border-radius: 11px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #edf9ff, #f7fbff);
+  border: 1px solid var(--border);
 }
 
 .dashboard p {
-margin: 7px 0;
+  padding: 13px;
+  color: #61758a;
+  background: white;
+  border-radius: 9px;
+  font-size: 13px;
 }
 
-#studentList,
+.dashboard strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--navy);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+#studentPortal > h3 {
+  margin-top: 25px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ================================
+   ATTENDANCE AND ITEM CARDS
+================================ */
+
 #attendanceSessions,
-#recipientList {
-display: grid;
-gap: 12px;
-margin-top: 14px;
+#studentList,
+#courseList,
+#locationList,
+#recipientList,
+#attendanceRecords,
+#adminSessions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  align-items: start;
+  margin-top: 14px;
 }
 
 .item-card {
-border: 1px solid var(--border);
-border-radius: 11px;
-padding: 15px;
-background: #fff;
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cyan-dark);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(9,44,77,.045);
+  transition: .25s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-3px);
+  border-color: #a6e9f0;
+  box-shadow: 0 10px 25px rgba(9,44,77,.09);
+}
+
+.item-card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.item-card strong {
+  color: var(--navy);
 }
 
 .item-card p {
-margin: 5px 0;
+  margin: 7px 0;
+  color: #667b90;
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .item-card button {
-margin-top: 10px;
+  margin: 8px 5px 0 0;
+  padding: 9px 12px;
+  font-size: 11px;
 }
 
-.status {
-display: inline-block;
-padding: 3px 10px;
-border-radius: 20px;
-font-size: 12px;
-font-weight: bold;
-background: #fff1d6;
-color: #875900;
+/* ================================
+   COUNTDOWN
+================================ */
+
+.countdown {
+  display: inline-block;
+  padding: 7px 12px;
+  margin: 5px 0 12px;
+  border-radius: 7px;
+  color: #007e9d;
+  background: #e3faff;
+  font-size: 17px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
 }
 
-.status.approved {
-background: #dff6e8;
-color: #126c3c;
+.stop-attendance-button {
+  background: #c63b49;
+  border-color: #c63b49;
+  color: white;
 }
 
-.status.rejected {
-background: #ffe4e1;
-color: #a52a20;
+/* ================================
+   ADMIN NAVIGATION
+================================ */
+
+.admin-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 15px;
+  margin: 15px 0 24px;
+  border-radius: 12px;
+  background: var(--navy);
 }
 
-.message {
-padding: 10px 12px;
-border-radius: 8px;
-background: #eef4fb;
-color: var(--navy);
-overflow-wrap: anywhere;
+.admin-navigation button {
+  min-height: 39px;
+  padding: 9px 13px;
+  color: #d7f7ff;
+  background: transparent;
+  border: 1px solid rgba(36,229,242,.25);
+  font-size: 11px;
 }
 
-.message.error {
-background: #fff0ef;
-color: var(--red);
+.admin-navigation button:hover {
+  color: var(--navy);
+  background: var(--cyan);
 }
 
-.message.success {
-background: #e8f8ee;
-color: var(--green);
+.admin-page {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfdff;
 }
 
-#camera {
-display: block;
-width: 100%;
-max-width: 420px;
-background: #172333;
-border-radius: 12px;
-margin: 12px 0;
+.admin-page[hidden] {
+  display: none !important;
 }
 
-hr {
-border: 0;
-border-top: 1px solid var(--border);
-margin: 28px 0;
+.admin-page form {
+  max-width: 600px;
+  margin: 15px 0 25px;
 }
 
-footer {
-background: var(--navy);
-color: #d6e4f5;
-text-align: center;
-padding: 18px;
-font-size: 13px;
+.admin-page > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
 }
 
-@media (max-width: 600px) {
-header {
-padding: 18px 4%;
+.helper-note {
+  padding: 13px;
+  color: #17648d !important;
+  background: #e8f8ff;
+  border-radius: 9px;
 }
 
-header h1 {
-font-size: 23px;
+/* ================================
+   RECORDS TOOLBAR
+================================ */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
 }
 
-main {
-width: 94%;
-margin: 18px auto;
+/* ================================
+   FACE VERIFICATION PAGE
+================================ */
+
+#faceEnrollment {
+  background:
+    radial-gradient(circle at top right, #e1f9ff, transparent 45%),
+    white;
 }
 
-section {
-padding: 18px;
-border-radius: 12px;
+#faceEnrollment > p {
+  margin: 10px 0;
+  color: #647b90;
+  font-size: 13px;
 }
 
-button {
-width: 100%;
-margin: 5px 0;
+#faceEnrollment label {
+  display: block;
+  padding: 13px;
+  background: #effaff;
+  border-radius: 9px;
 }
+
+#faceEnrollment button {
+  margin: 5px 4px 5px 0;
+}
+
+#faceEnrollment video {
+  min-height: 230px;
+  background: #06182d;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.site-footer {
+  padding: 27px 15px;
+  text-align: center;
+  color: #a9c5dd;
+  background: var(--navy-deep);
+  border-top: 2px solid var(--cyan-dark);
+}
+
+.site-footer p:first-child {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.site-footer p:last-child {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+/* ==================================================
+   MECHATRONICS ONLINE ATTENDANCE SYSTEM
+   STYLE.CSS — PART 3 OF 3
+   RESPONSIVENESS AND FINAL EFFECTS
+================================================== */
+
+/* ================================
+   LOADING OVERLAY
+================================ */
+
+#loadingOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 17px;
+  color: white;
+  background: rgba(3,18,38,.88);
+  backdrop-filter: blur(6px);
+}
+
+#loadingOverlay.active {
+  display: flex;
+}
+
+#loadingText {
+  color: #c9faff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.loading-spinner {
+  width: 58px;
+  height: 58px;
+  border: 4px solid rgba(36,229,242,.18);
+  border-top-color: var(--cyan);
+  border-right-color: var(--cyan);
+  border-radius: 50%;
+  animation: spinnerRotate .8s linear infinite;
+}
+
+@keyframes spinnerRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ================================
+   FOCUS AND ACCESSIBILITY
+================================ */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(0,185,212,.5);
+  outline-offset: 3px;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  transform: none;
+}
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf5fb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8bb9cc;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #279bb5;
+}
+
+/* ================================
+   TABLET RESPONSIVENESS
+================================ */
+
+@media (max-width: 950px) {
+  .site-header {
+    padding: 13px 3%;
   }
+
+  .brand-lockup h1 {
+    font-size: 16px;
+  }
+
+  .hero-section {
+    padding: 45px 4%;
+    grid-template-columns: 1.1fr .9fr;
+  }
+
+  .hero-copy h2 {
+    font-size: 43px;
+  }
+
+  .hero-visual {
+    transform: scale(.85);
+  }
+
+  .content-panel {
+    width: 96%;
+    padding: 23px;
+  }
+
+  .admin-navigation {
+    gap: 7px;
+  }
+}
+
+/* ================================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 650px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  .site-header {
+    min-height: 75px;
+    padding: 10px 13px;
+    gap: 8px;
+  }
+
+  .brand-lockup {
+    gap: 9px;
+  }
+
+  .brand-mark {
+    width: 43px;
+    height: 43px;
+    font-size: 21px;
+    border-width: 3px;
+  }
+
+  .brand-mark span {
+    font-size: 10px;
+    right: 5px;
+    top: 5px;
+  }
+
+  .brand-lockup .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+
+  .brand-lockup h1 {
+    max-width: 220px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .brand-subtitle {
+    font-size: 9px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-actions button {
+    min-height: 35px;
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  /* HERO */
+
+  .hero-section {
+    min-height: auto;
+    padding: 42px 22px 30px;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-copy h2 {
+    font-size: clamp(34px, 9vw, 46px);
+    letter-spacing: -1.4px;
+  }
+
+  .hero-copy > p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .hero-actions button {
+    width: 100%;
+    min-height: 49px;
+  }
+
+  .hero-points {
+    gap: 9px 15px;
+    margin-top: 20px;
+  }
+
+  .hero-points span {
+    font-size: 10px;
+  }
+
+  .hero-visual {
+    min-height: 270px;
+    margin-top: 10px;
+    transform: scale(.88);
+  }
+
+  .core-chip {
+    width: 165px;
+    height: 165px;
+  }
+
+  .core-chip span {
+    font-size: 37px;
+  }
+
+  .orbit-one {
+    width: 260px;
+    height: 260px;
+  }
+
+  .orbit-two {
+    width: 315px;
+    height: 315px;
+  }
+
+  .floating-node {
+    font-size: 9px;
+    padding: 8px;
+  }
+
+  /* PANELS */
+
+  .content-panel {
+    width: calc(100% - 22px);
+    padding: 17px;
+    margin: 17px auto;
+    border-radius: 14px;
+  }
+
+  .content-panel > h2 {
+    font-size: 22px;
+  }
+
+  .content-panel h3 {
+    font-size: 16px;
+  }
+
+  /* FORMS */
+
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .face-enrollment {
+    padding: 13px;
+  }
+
+  .face-enrollment > div {
+    flex-direction: column;
+  }
+
+  .face-enrollment button {
+    width: 100%;
+  }
+
+  /* DASHBOARD */
+
+  .dashboard {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .dashboard p {
+    padding: 11px;
+  }
+
+  #attendanceSessions,
+  #studentList,
+  #courseList,
+  #locationList,
+  #recipientList,
+  #attendanceRecords,
+  #adminSessions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .item-card {
+    padding: 15px;
+  }
+
+  .item-card button {
+    min-height: 40px;
+  }
+
+  /* ADMIN */
+
+  .admin-page {
+    padding: 13px;
+  }
+
+  .admin-navigation {
+    padding: 11px;
+    gap: 7px;
+  }
+
+  .admin-navigation button {
+    flex: 1 1 43%;
+    min-height: 43px;
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar button {
+    width: 100%;
+  }
+
+  /* CAMERA */
+
+  #camera,
+  #faceCamera,
+  #registerCamera {
+    max-height: 320px;
+  }
+
+  #faceEnrollment button {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 22px 12px;
+  }
+
+  .site-footer p:first-child {
+    font-size: 9px;
+  }
+
+  .app-notification {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    max-width: none;
+  }
+}
+
+/* ================================
+   VERY SMALL PHONES
+================================ */
+
+@media (max-width: 380px) {
+
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .brand-lockup h1 {
+    max-width: 230px;
+  }
+
+  .hero-copy h2 {
+    font-size: 32px;
+  }
+
+  .hero-visual {
+    transform: scale(.76);
+    margin: -10px -20px;
+  }
+
+  .content-panel {
+    padding: 13px;
+  }
+}
+
+/* ================================
+   LANDSCAPE PHONES
+================================ */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    min-height: 380px;
+  }
+
+  .hero-visual {
+    min-height: 280px;
+  }
+
+  #camera,
+  #faceCamera {
+    max-height: 250px;
+  }
+}
+
+/* ================================
+   PRINT / SAVE AS PDF
+================================ */
+
+@media print {
+
+  body {
+    color: #111;
+    background: white;
+  }
+
+  .site-header,
+  .site-footer,
+  .header-actions,
+  .admin-navigation,
+  button,
+  #loadingOverlay {
+    display: none !important;
+  }
+
+  .app-main,
+  .content-panel,
+  .admin-page {
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    border: none;
+    box-shadow: none;
+    background: white;
+  }
+
+  #adminPortal,
+  #recordsPage {
+    display: block !important;
+  }
+
+  #attendanceRecords {
+    display: block;
+  }
+
+  .item-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+  }
+
+  .item-card button {
+    display: none;
+  }
+
+  * {
+    color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ==================================================
+   END OF STYLE.CSS
+   PART 3 OF 3
+================================================== */
+
+/* MECHATRONICS VERIFICATION PANEL */
+
+.verification-panel {
+  background: linear-gradient(145deg, #102b50, #1769aa);
+  color: #ffffff;
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(16, 43, 80, 0.2);
+}
+
+.verification-panel h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.verification-panel p {
+  line-height: 1.6;
+}
+
+.verification-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.12);
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+
+.status-icon {
+  background: #ffffff;
+  color: #1769aa;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.verification-status p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.verification-note {
+  margin-top: 18px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* MECHATRONICS CONSENT SCREEN */
+
+.consent-panel {
+  background: #ffffff;
+  color: #243247;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 18px;
+  border: 1px solid #dce4ef;
+  box-shadow: 0 8px 25px rgba(16,43,80,0.08);
+}
+
+.consent-panel h2 {
+  color: #102b50;
+  margin-bottom: 18px;
+}
+
+.consent-panel h3 {
+  color: #1769aa;
+  font-size: 16px;
+  margin-top: 18px;
+}
+
+.consent-panel p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.consent-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.consent-checkbox input {
+  margin-top: 5px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+#faceConsentButton,
+#withdrawFaceConsentButton {
+  padding: 13px 18px;
+  margin: 6px 4px 6px 0;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#faceConsentButton {
+  background: #1769aa;
+  color: white;
+}
+
+#withdrawFaceConsentButton {
+  background: #e8edf4;
+  color: #102b50;
+}
+
+#faceConsentButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.consent-warning {
+  color: #a15b00;
+  background: #fff4df;
+  padding: 12px;
+  border-radius: 9px;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+/* =====================================
+   MECHATRONICS LIVE CAMERA PREVIEW
+===================================== */
+
+.camera-panel {
+  background: linear-gradient(145deg, #102b50, #173f68);
+  color: #ffffff;
+  padding: 22px;
+  margin: 22px 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(10, 35, 65, 0.18);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.camera-panel h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  color: #ffffff;
+}
+
+.camera-panel > p {
+  color: #d5e5f5;
+  line-height: 1.6;
+}
+
+.camera-frame {
+  width: 100%;
+  max-width: 440px;
+  height: 300px;
+  margin: 20px auto;
+  background: #071626;
+  border: 2px solid #4b9ee8;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  transform: scaleX(-1);
+}
+
+.face-guide {
+  position: absolute;
+  width: 190px;
+  height: 235px;
+  border: 2px dashed #54c8ff;
+  border-radius: 48% 48% 44% 44%;
+  pointer-events: none;
+  box-shadow: 0 0 18px rgba(60, 180, 255, 0.2);
+}
+
+.face-guide-inner {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(84, 200, 255, 0.35);
+  border-radius: inherit;
+}
+
+#cameraPlaceholder {
+  position: absolute;
+  color: #b9cce0;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  z-index: 2;
+}
+
+#cameraStatus {
+  text-align: center;
+  font-weight: 600;
+  color: #8dd5ff;
+  margin: 14px 0;
+}
+
+.camera-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.camera-controls button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  background: #1684d8;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.camera-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.camera-controls button:hover:not(:disabled) {
+  background: #249beF;
+}
+
+.camera-notice {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 16px;
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .camera-panel {
+    padding: 16px;
+  }
+
+  .camera-frame {
+    height: 260px;
+  }
+
+  .face-guide {
+    width: 165px;
+    height: 210px;
+  }
+
+  .camera-controls button {
+    flex: 1 1 100%;
+  }
+}
