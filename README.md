@@ -1,2 +1,2 @@
-# Mechatronics department attendance system 
+# faceattend
 Student Facial Verification Attendance System
