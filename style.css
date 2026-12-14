@@ -1178,7 +1178,7 @@ button:disabled {
     width: calc(100% - 22px);
     padding: 17px;
     margin: 17px auto;
-    border-radius: 14px;
+   border-radius: 14px;
   }
 
   .content-panel > h2 {
@@ -1418,7 +1418,7 @@ button:disabled {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+transition-duration: .01ms !important;
   }
 }
 

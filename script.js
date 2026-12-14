@@ -1206,7 +1206,7 @@ async function captureAndEnrollFace() {
     const video = $("faceCamera");
     if (!video?.videoWidth) throw new Error("Camera is not ready.");
 
-    const canvas = document.createElement("canvas");
+  const canvas = document.createElement("canvas");
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     canvas.getContext("2d").drawImage(video, 0, 0);
@@ -1302,7 +1302,7 @@ async function loadAdminUsers() {
   requireAdmin();
 
   const list = $("adminUsersList");
-  if (!list) return;
+if (!list) return;
 
   list.innerHTML = "<p>Loading administrators...</p>";
 
@@ -1866,7 +1866,7 @@ async function reviewFaceVerification(id, status) {
 
   if (!["approved", "rejected"].includes(status)) return;
 
-  if (!confirm("Confirm this verification decision?")) return;
+    if (!confirm("Confirm this verification decision?")) return;
 
   showLoading("Updating verification...");
 
@@ -2060,7 +2060,7 @@ async function requestFaceEnrollment(consentAccepted) {
       stopButton.disabled = false;
 
       status.textContent =
-        "Camera preview active. No face is being recorded.";
+                "Camera preview active. No face is being recorded.";
 
       speak("Camera is ready. This is a preview only.");
 
